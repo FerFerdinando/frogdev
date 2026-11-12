@@ -17,6 +17,13 @@ export type DecorationId = "fireflies" | "lily" | "rain";
 
 export type Decorations = Record<DecorationId, boolean> & { intensity: number };
 
+export type AudioState = {
+  stationId: string;
+  started: boolean;
+  playing: boolean;
+  volume: number;
+};
+
 type AppState = {
   theme: ThemeId;
   setTheme: (theme: ThemeId) => void;
@@ -25,6 +32,9 @@ type AppState = {
   decorations: Decorations;
   toggleDecoration: (id: DecorationId) => void;
   setIntensity: (value: number) => void;
+
+  audio: AudioState;
+  setAudio: (patch: Partial<AudioState>) => void;
 
   toasts: Toast[];
   toast: (input: Omit<Toast, "id" | "tone"> & { tone?: ToastTone }) => void;
@@ -58,6 +68,9 @@ export const useApp = create<AppState>()(
         set((state) => ({
           decorations: { ...state.decorations, intensity: value },
         })),
+
+      audio: { stationId: "jfKfPfyJRdk", started: false, playing: false, volume: 55 },
+      setAudio: (patch) => set((state) => ({ audio: { ...state.audio, ...patch } })),
 
       toasts: [],
       toast: ({ title, description, tone = "default" }) => {

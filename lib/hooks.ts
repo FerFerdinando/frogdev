@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** True only after the client has mounted — use to avoid hydration mismatches
- *  when reading persisted state (theme, audio, storage…). */
+const subscribe = () => () => {};
+
+/** True only after the client has mounted. Uses useSyncExternalStore so the
+ *  server and first client render agree (false), then flips to true. */
 export function useMounted() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 }

@@ -34,7 +34,7 @@ export function Hero() {
             Mulai gratis
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
           </ButtonLink>
-          <ButtonLink href="#harga" variant="secondary" size="lg">
+          <ButtonLink href="/#harga" variant="secondary" size="lg">
             Lihat paket
           </ButtonLink>
           <a

@@ -4,8 +4,8 @@ import { ThemeMenu } from "@/components/theme/ThemeMenu";
 import { ButtonLink } from "@/components/ui/Button";
 
 const links = [
-  { href: "#fitur", label: "Fitur" },
-  { href: "#harga", label: "Harga" },
+  { href: "/#fitur", label: "Fitur" },
+  { href: "/#harga", label: "Harga" },
   { href: "/changelog", label: "Changelog" },
 ];
 

@@ -10,7 +10,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-on-accent hover:brightness-108 active:brightness-95",
-  secondary: "border border-line bg-panel text-ink hover:bg-raised",
+  secondary: "border border-line-strong bg-panel text-ink hover:bg-raised",
   ghost: "text-ink-dim hover:bg-raised hover:text-ink",
   danger: "bg-danger text-on-accent hover:brightness-108",
 };

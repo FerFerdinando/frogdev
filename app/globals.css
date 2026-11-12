@@ -207,6 +207,41 @@
     background-color: color-mix(in oklab, var(--fg) 26%, transparent);
     background-clip: content-box;
   }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    border-radius: 1px;
+    background-color: var(--bg3);
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 1px;
+    background-color: var(--green);
+    cursor: pointer;
+    border: none;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 9px;
+    height: 9px;
+    border-radius: 1px;
+    background-color: var(--green);
+    cursor: pointer;
+    border: none;
+  }
+
+  input[type="range"]::-moz-range-track {
+    height: 3px;
+    border-radius: 1px;
+    background-color: var(--bg3);
+  }
 }
 
 /* ---------------------------- motion ---------------------------- */
@@ -264,7 +299,7 @@
 
 /* -------------------------- utilities -------------------------- */
 
-@utility mono-label {
+  @utility mono-label {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.16em;

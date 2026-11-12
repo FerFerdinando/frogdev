@@ -6,18 +6,18 @@ const columns = [
   {
     title: "Produk",
     links: [
-      { label: "Fitur", href: "#fitur" },
-      { label: "Harga", href: "#harga" },
+      { label: "Fitur", href: "/#fitur" },
+      { label: "Harga", href: "/#harga" },
       { label: "Changelog", href: "/changelog" },
-      { label: "Status", href: "#" },
+      { label: "Status", href: "/status" },
     ],
   },
   {
     title: "Perusahaan",
     links: [
-      { label: "Tentang", href: "#" },
-      { label: "Devlog", href: "#" },
-      { label: "Komunitas", href: "#" },
+      { label: "Tentang", href: "/about" },
+      { label: "Devlog", href: "/changelog" },
+      { label: "Komunitas", href: "/about#tim" },
       { label: "Kontak", href: "mailto:Fer@frog.dev" },
     ],
   },
@@ -26,7 +26,7 @@ const columns = [
     links: [
       { label: "Ketentuan layanan", href: "/terms" },
       { label: "Privasi", href: "/privacy" },
-      { label: "Lisensi musik", href: "#" },
+      { label: "Lisensi", href: "/licenses" },
     ],
   },
 ];
