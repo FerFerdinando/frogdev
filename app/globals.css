@@ -1,26 +1,298 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   Frogdev design tokens
+   Everforest is the base; the other two are curated moods.
+   Square corners by design: 2px controls, 4px cards.
+------------------------------------------------------------------- */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg0);
+  --color-sunken: var(--bg-dim);
+  --color-panel: var(--bg1);
+  --color-raised: var(--bg2);
+  --color-hover: var(--bg3);
+  --color-active: var(--bg4);
+
+  --color-ink: var(--fg);
+  --color-ink-dim: var(--fg-dim);
+  --color-ink-muted: var(--fg-muted);
+  --color-ink-faint: var(--fg-faint);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--green);
+  --color-accent-soft: var(--aqua);
+  --color-info: var(--blue);
+  --color-warn: var(--yellow);
+  --color-danger: var(--red);
+  --color-warm: var(--orange);
+  --color-lilac: var(--purple);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Everforest Dark — default */
+:root,
+:root[data-theme="everforest-dark"] {
+  --bg-dim: #232a2e;
+  --bg0: #2d353b;
+  --bg1: #343f44;
+  --bg2: #3d484d;
+  --bg3: #475258;
+  --bg4: #4f585e;
+
+  --fg: #d3c6aa;
+  --fg-dim: #9da9a0;
+  --fg-muted: #859289;
+  --fg-faint: #7a8478;
+
+  --green: #a7c080;
+  --aqua: #83c092;
+  --blue: #7fbbb3;
+  --purple: #d699b6;
+  --yellow: #dbbc7f;
+  --orange: #e69875;
+  --red: #e67e80;
+
+  --on-accent: #232a2e;
+  color-scheme: dark;
+}
+
+/* Everforest Light */
+:root[data-theme="everforest-light"] {
+  --bg-dim: #f4f0d9;
+  --bg0: #fdf6e3;
+  --bg1: #efebd4;
+  --bg2: #e6e2cc;
+  --bg3: #ddd8c0;
+  --bg4: #d3cdb4;
+
+  --fg: #5c6a72;
+  --fg-dim: #708089;
+  --fg-muted: #829181;
+  --fg-faint: #939f91;
+
+  --green: #8da101;
+  --aqua: #35a77c;
+  --blue: #3a94c5;
+  --purple: #df69ba;
+  --yellow: #dfa000;
+  --orange: #f57d26;
+  --red: #f85552;
+
+  --on-accent: #fdf6e3;
+  color-scheme: light;
+}
+
+/* Lotus Pond — aqua-forward dark */
+:root[data-theme="lotus-pond"] {
+  --bg-dim: #1b2429;
+  --bg0: #253036;
+  --bg1: #2b383e;
+  --bg2: #334248;
+  --bg3: #3c4d54;
+  --bg4: #465a62;
+
+  --fg: #cdd9cd;
+  --fg-dim: #9db0ad;
+  --fg-muted: #86999a;
+  --fg-faint: #74878a;
+
+  --green: #83c092;
+  --aqua: #7fbbb3;
+  --blue: #6fa8c7;
+  --purple: #c79ec6;
+  --yellow: #d9c07f;
+  --orange: #e0a07a;
+  --red: #e07a7d;
+
+  --on-accent: #1b2429;
+  color-scheme: dark;
+}
+
+/* Midnight Rain — blue/purple-forward dark */
+:root[data-theme="midnight-rain"] {
+  --bg-dim: #1e222b;
+  --bg0: #262b36;
+  --bg1: #2d3340;
+  --bg2: #353d4c;
+  --bg3: #3e4759;
+  --bg4: #495367;
+
+  --fg: #ccd1d9;
+  --fg-dim: #9aa3b2;
+  --fg-muted: #828c9c;
+  --fg-faint: #6f7889;
+
+  --green: #9fc08a;
+  --aqua: #7fb8c4;
+  --blue: #8ba9de;
+  --purple: #b6a2e0;
+  --yellow: #d6bd8a;
+  --orange: #dfa07f;
+  --red: #e3838f;
+
+  --on-accent: #1e222b;
+  color-scheme: dark;
+}
+
+:root {
+  --line: color-mix(in oklab, var(--fg) 8%, transparent);
+  --line-strong: color-mix(in oklab, var(--fg) 17%, transparent);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-dim);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg0);
+    color: var(--fg);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* film grain — the cheapest way to stop it looking "coded" */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.028;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--aqua) 26%, transparent);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--fg) 18%, transparent) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--fg) 15%, transparent);
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--fg) 26%, transparent);
+    background-clip: content-box;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------- motion ---------------------------- */
+
+@keyframes frog-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+@keyframes frog-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  10%  { opacity: 0.85; }
+  50%  { transform: translate3d(14px, -22px, 0); opacity: 0.5; }
+  90%  { opacity: 0.8; }
+  100% { transform: translate3d(-8px, -46px, 0); opacity: 0; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-1.2deg); }
+}
+
+@keyframes rain-fall {
+  from { background-position: 0 0; }
+  to   { background-position: 0 220px; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklab, var(--aqua) 45%, transparent); }
+  70%  { box-shadow: 0 0 0 6px color-mix(in oklab, var(--aqua) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--aqua) 0%, transparent); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-up { animation: fade-up 420ms cubic-bezier(.2,.8,.2,1) both; }
+.animate-toast-in { animation: toast-in 200ms cubic-bezier(.2,.8,.2,1) both; }
+
+/* -------------------------- utilities -------------------------- */
+
+@utility mono-label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+@utility card-edge {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: var(--bg1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
 }
