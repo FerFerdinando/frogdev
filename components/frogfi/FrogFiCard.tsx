@@ -45,7 +45,7 @@ export function FrogFiCard() {
   };
 
   return (
-    <div className="border-t border-line p-2.5">
+    <div className="border-t border-line px-2.5 pb-2 pt-2.5">
       <div className="mb-2 flex items-center justify-between">
         <span className="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-ink-faint">
           <Radio className="size-3" strokeWidth={2} />
