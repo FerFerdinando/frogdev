@@ -69,4 +69,4 @@ export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug) ?? PROJECTS[0];
 }
 
-export const STORAGE = { usedMb: 214, quotaMb: 200, quotaProMb: 10240 };
+export const STORAGE = { usedMb: 164, quotaMb: 200, quotaProMb: 10240 };

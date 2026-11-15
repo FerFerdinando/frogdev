@@ -378,9 +378,10 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
                     {STORAGE.usedMb} MB / {STORAGE.quotaMb} MB
                   </span>
                 </div>
-                <Meter value={STORAGE.usedMb} max={STORAGE.quotaMb} tone="warn" className="mt-1.5" />
+                <Meter value={STORAGE.usedMb} max={STORAGE.quotaMb} tone="accent" className="mt-1.5" />
                 <p className="mt-1.5 text-[10.5px] text-ink-faint">
-                  Melebihi kuota Free. Pro memberi 10 GB dan Frogdev Sync.
+                  Sisa {STORAGE.quotaMb - STORAGE.usedMb} MB dari kuota Free. Pro memberi 10 GB dan
+                  Frogdev Sync.
                 </p>
               </div>
 

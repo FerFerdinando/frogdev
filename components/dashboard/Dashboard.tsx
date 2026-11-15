@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -51,11 +51,6 @@ export function Dashboard() {
   const hour = mounted ? new Date().getHours() : 19;
   const greeting =
     hour < 11 ? "Selamat pagi" : hour < 15 ? "Selamat siang" : hour < 19 ? "Selamat sore" : "Selamat malam";
-
-  const usage = useMemo(
-    () => Math.round((STORAGE.usedMb / STORAGE.quotaMb) * 100),
-    [],
-  );
 
   const create = () => {
     const slug = slugify(name || "proyek-baru");
@@ -254,9 +249,10 @@ export function Dashboard() {
               <p className="mt-2 font-mono text-[15px] text-ink">
                 {STORAGE.usedMb} <span className="text-[11px] text-ink-faint">/ {STORAGE.quotaMb} MB</span>
               </p>
-              <Meter value={STORAGE.usedMb} max={STORAGE.quotaMb} tone="warn" className="mt-2" />
+              <Meter value={STORAGE.usedMb} max={STORAGE.quotaMb} tone="accent" className="mt-2" />
               <p className="mt-2 text-[11px] leading-5 text-ink-muted">
-                Melebihi kuota Free sebesar {usage - 100}%. Pro memberi 10 GB dan sinkronisasi.
+                {Math.round((STORAGE.usedMb / STORAGE.quotaMb) * 100)}% terpakai · sisa{" "}
+                {STORAGE.quotaMb - STORAGE.usedMb} MB. Pro memberi 10 GB dan Frogdev Sync.
               </p>
               <Button
                 variant="secondary"
